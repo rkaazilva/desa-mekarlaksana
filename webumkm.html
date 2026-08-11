@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Desa Mekarlaksana &ndash; Portal UMKM & Potensi Desa | Kec. Cikancung, Kab. Bandung</title>
+    <meta name="description"
+        content="Portal resmi UMKM & Potensi Desa Mekarlaksana, Kecamatan Cikancung, Kabupaten Bandung. Temukan produk lokal khas, potensi wisata, seni budaya, peta desa, dan profil desa." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+                        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#2D5016',
+                        'primary-light': '#4A7C23',
+                        'primary-dim': '#3D6B1C',
+                        'on-primary': '#FFFFFF',
+                        'gold': '#C8921A',
+                        'gold-light': '#E8B44E',
+                        'gold-dark': '#9B6B0F',
+                        'earth': '#7B4A1E',
+                        'earth-light': '#A0633A',
+                        'silat': '#9B2335',
+                        'cream': '#F7F2E8',
+                        'cream-dark': '#EDE7D9',
+                        'cream-darker': '#E0D9C9',
+                        'parchment': '#FAF6EE',
+                        'ink': '#1A1A0F',
+                        'ink-muted': '#4A4A35',
+                        'ink-light': '#7A7A60',
+                        'outline': '#C8B99A',
+                        'outline-light': '#DDD5C0',
+                        'wa-green': '#25D366',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF6EE;
+            color: #1A1A0F;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400;
+        }
+
+        .batik-bg {
+            position: relative;
+        }
+
+        .batik-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23C8921A' stroke-width='0.7' opacity='0.18'%3E%3Cellipse cx='40' cy='10' rx='4' ry='8'/%3E%3Cellipse cx='40' cy='30' rx='3' ry='7'/%3E%3Cellipse cx='40' cy='50' rx='3.5' ry='7'/%3E%3Cellipse cx='40' cy='70' rx='3' ry='8'/%3E%3Cpath d='M40 2 Q45 10 40 18'/%3E%3Cpath d='M40 2 Q35 10 40 18'/%3E%3Cpath d='M37 12 Q30 14 28 20'/%3E%3Cpath d='M43 12 Q50 14 52 20'/%3E%3Cpath d='M36 22 Q28 25 26 32'/%3E%3Cpath d='M44 22 Q52 25 54 32'/%3E%3Cpath d='M36 42 Q28 45 26 52'/%3E%3Cpath d='M44 42 Q52 45 54 52'/%3E%3Ccircle cx='40' cy='72' r='2'/%3E%3Ccircle cx='20' cy='40' r='1.5'/%3E%3Ccircle cx='60' cy='40' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .batik-bg>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-parallax-bg {
+            will-change: transform;
+            transition: transform 0.05s linear;
+        }
+
+        .navbar-scrolled {
+            box-shadow: 0 2px 20px rgba(45, 80, 22, 0.12);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .potensi-card .card-overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .potensi-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .potensi-card .card-img {
+            transition: transform 0.6s ease;
+        }
+
+        .potensi-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(45, 80, 22, 0.15);
+        }
+
+        .filter-btn {
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn.active {
+            background-color: #2D5016;
+            color: #FFFFFF;
+        }
+
+        .profil-tab-btn.active {
+            background-color: #2D5016;
+            color: #FFFFFF;
+            border-color: #2D5016;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C8921A);
+        }
+
+        .ornament-divider::after {
+            background: linear-gradient(to left, transparent, #C8921A);
+        }
+
+        @keyframes wa-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+            }
+        }
+
+        .wa-float-btn {
+            animation: wa-pulse 2.5s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAF6EE;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C8B99A;
+            border-radius: 3px;
+        }
+
+        /* ===== MOBILE BOTTOM NAVIGATION ===== */
+        .mobile-bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        .bottom-nav-item {
+            color: #7A7A60;
+            transition: color 0.2s ease, background 0.2s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+            min-width: 54px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bottom-nav-item.active {
+            color: #2D5016;
+        }
+
+        .bottom-nav-item.active .bnav-icon {
+            background-color: rgba(45, 80, 22, 0.12);
+        }
+
+        .bnav-icon {
+            width: 40px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            margin: 0 auto;
+        }
+
+        /* ===== MOBILE: UMKM CAROUSEL SCROLL ===== */
+        @media (max-width: 639px) {
+            body {
+                padding-bottom: 72px;
+            }
+
+            #product-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 12px;
+                padding-bottom: 8px;
+            }
+
+            #product-grid::-webkit-scrollbar {
+                display: none;
+            }
+
+            #product-grid>[data-category] {
+                scroll-snap-align: start;
+                flex: 0 0 80vw;
+                min-width: 256px;
+                max-width: 300px;
+            }
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-card {
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(45, 80, 22, 0.12);
+        }
+
+        /* ===== PROFIL QUOTE BANNER ===== */
+        .profil-quote-banner {
+            background: linear-gradient(135deg, #2D5016 0%, #3D6B1C 60%, #4A7C23 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profil-quote-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23C8921A' stroke-width='0.8' opacity='0.2'%3E%3Cellipse cx='30' cy='10' rx='4' ry='7'/%3E%3Cellipse cx='30' cy='30' rx='3' ry='6'/%3E%3Cellipse cx='30' cy='50' rx='3.5' ry='7'/%3E%3Cpath d='M30 3 Q34 10 30 17'/%3E%3Cpath d='M30 3 Q26 10 30 17'/%3E%3Cpath d='M27 13 Q21 15 19 20'/%3E%3Cpath d='M33 13 Q39 15 41 20'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* ===== BATAS WILAYAH GRID ===== */
+        .batas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .batas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== TAB BUTTONS - Mobile Friendly ===== */
+        .profil-tab-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+            justify-content: center;
+        }
+
+        .profil-tab-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .profil-tab-container {
+                justify-content: flex-start;
+            }
+
+            .profil-tab-btn {
+                font-size: 11px !important;
+                padding: 9px 13px !important;
+            }
+        }
+
+        /* ===== MOBILE FILTER SCROLL ===== */
+        .filter-scroll-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 bg-parchment/95 backdrop-blur-md border-b border-outline-light transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 md:px-16 flex justify-between items-center py-3 md:py-4">
+            <!-- Brand -->
+            <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;"
+                class="flex flex-col leading-none group">
+                <span class="font-display font-bold text-xl md:text-2xl text-primary tracking-tight group-hover:text-primary-dim transition-colors">DESA MEKARLAKSANA</span>
+                <span class="text-[10px] text-ink-light font-body tracking-widest uppercase">UMKM &amp; Potensi Desa &middot; Kec. Cikancung</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6" id="desktop-nav">
+                <a class="nav-link text-sm font-medium text-ink-muted hover:text-primary transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full"
+                    href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Beranda</a>
+                <a class="nav-link text-sm font-medium text-ink-muted hover:text-primary transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full"
+                    href="#umkm" onclick="scrollToSection('umkm'); return false;">Produk UMKM</a>
+                <a class="nav-link text-sm font-medium text-ink-muted hover:text-primary transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full"
+                    href="#potensi" onclick="scrollToSection('potensi'); return false;">Potensi Desa</a>
+                <a class="nav-link text-sm font-medium text-ink-muted hover:text-primary transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full"
+                    href="#profil" onclick="scrollToSection('profil'); return false;">Profil &amp; Peta Desa</a>
+                <a class="nav-link text-sm font-medium text-ink-muted hover:text-primary transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full"
+                    href="#kontak" onclick="scrollToSection('kontak'); return false;">Humas Desa</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Desktop Search -->
+                <div
+                    class="hidden lg:flex items-center bg-cream border border-outline-light px-3 py-1.5 rounded-full gap-2">
+                    <span class="material-symbols-outlined text-ink-light text-[18px]">search</span>
+                    <input id="desktop-search"
+                        class="bg-transparent border-none focus:ring-0 text-sm w-40 text-ink placeholder-ink-light font-body"
+                        placeholder="Cari produk / potensi..." type="text" />
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-primary p-1">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section class="relative h-screen min-h-[600px] overflow-hidden flex items-center">
+            <div class="absolute inset-0 z-0 overflow-hidden" id="hero-slider">
+                <!-- Slide 1: Gunung Pangradinan (2048x1536 HD) -->
+                <img class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100 scale-105"
+                    src="potensi desa/pangradinan.jpg" alt="Gunung Pangradinan Desa Mekarlaksana" />
+                <!-- Slide 2: Danau (1024x768 HD) -->
+                <img class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0 scale-105"
+                    src="potensi desa/danau.jpeg" alt="Danau Desa Mekarlaksana" />
+                <!-- Slide 3: Pertanian Tembakau Gemini HD (1920x1276) -->
+                <img class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0 scale-105"
+                    src="potensi desa/tembakau_hd.jpg" alt="Pertanian Tembakau Desa Mekarlaksana" />
+
+
+                <!-- Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30 z-10"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 opacity-10 z-10">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#C8921A"
+                        stroke-width="1.5">
+                        <ellipse cx="40" cy="20" rx="10" ry="18" />
+                        <ellipse cx="40" cy="58" rx="9" ry="16" />
+                        <ellipse cx="40" cy="94" rx="9" ry="16" />
+                        <ellipse cx="80" cy="20" rx="10" ry="18" />
+                        <ellipse cx="80" cy="58" rx="9" ry="16" />
+                        <ellipse cx="80" cy="94" rx="9" ry="16" />
+                        <path d="M40 2 Q50 20 40 38" />
+                        <path d="M40 2 Q30 20 40 38" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-16 w-full">
+                <div class="max-w-2xl space-y-5">
+                    <!-- Location Badge -->
+                    <div id="hero-badge"
+                        class="inline-flex items-center gap-1.5 bg-black/40 backdrop-blur-md border border-gold/40 px-3.5 py-1 rounded-full text-gold-light text-xs font-body shadow-sm transition-all duration-500">
+                        <span class="material-symbols-outlined text-[15px] text-gold">location_on</span>
+                        <span id="hero-location-text">Gunung Pangradinan &middot; Sabana Ekowisata</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-px bg-gold"></div>
+                        <span class="text-gold text-xs font-body font-semibold tracking-[0.2em] uppercase">PORTAL RESMI &middot; DESA MEKARLAKSANA &middot; EST. 1984</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl md:text-6xl text-white leading-tight">
+                        Mekar Berdaya.<br />
+                        <span class="italic font-normal text-gold-light">Jelajahi Pesona Desa,</span><br />
+                        Dukung Karya Warga.
+                    </h1>
+
+                    <p class="text-white/75 text-base md:text-lg font-light leading-relaxed max-w-lg font-body">
+                        Satu ruang untuk mengenal seluruh potensi desa &mdash; dari produk kerajinan &amp; kuliner UMKM
+                        khas, destinasi wisata memikat, hingga kebudayaan tembakau dan pencak silat.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="scrollToSection('umkm')"
+                            class="bg-gold hover:bg-gold-dark text-white px-8 py-3 font-body font-semibold text-sm tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">shopping_bag</span> PRODUK UMKM DESA
+                        </button>
+                        <button onclick="scrollToSection('potensi')"
+                            class="border border-white/50 text-white hover:bg-white/10 px-8 py-3 font-body font-semibold text-sm tracking-wider transition-all duration-300 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">explore</span> JELAJAHI POTENSI
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-6 pt-4 border-t border-white/20 mt-4">
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-white">717 Ha<span
+                                    class="text-gold">+</span></div>
+                            <div class="text-white/60 text-xs font-body uppercase tracking-wider">Luas Wilayah</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-white">4</div>
+                            <div class="text-white/60 text-xs font-body uppercase tracking-wider">Dusun</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-white">9 RW <span
+                                    class="text-gold">&middot;</span> 34 RT</div>
+                            <div class="text-white/60 text-xs font-body uppercase tracking-wider">Administrasi</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-white">8<span class="text-gold">+</span>
+                            </div>
+                            <div class="text-white/60 text-xs font-body uppercase tracking-wider">Komoditas UMKM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Indicator Controls -->
+            <div
+                class="absolute bottom-6 right-6 md:right-16 z-20 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+                <button onclick="setHeroSlide(0)"
+                    class="hero-dot w-6 h-2 rounded-full bg-gold transition-all duration-300"
+                    aria-label="Slide 1"></button>
+                <button onclick="setHeroSlide(1)"
+                    class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300"
+                    aria-label="Slide 2"></button>
+                <button onclick="setHeroSlide(2)"
+                    class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div
+                class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-60 pointer-events-none hidden sm:flex">
+                <span class="text-white text-xs font-body tracking-widest uppercase">Gulir</span>
+                <div class="w-px h-8 bg-white/60 animate-bounce"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PRODUK UMKM (Tujuan Utama Pengunjung) ==================== -->
+        <section id="umkm" class="py-20 md:py-28 bg-parchment">
+            <div class="max-w-7xl mx-auto px-6 md:px-16">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-10 reveal">
+                    <div>
+                        <div class="ornament-divider justify-start mb-3">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#C8921A">
+                                <path d="M12 2 Q14 8 12 14 Q10 8 12 2Z" />
+                                <path d="M12 10 Q16 12 20 10 Q16 14 12 10Z" />
+                                <path d="M12 10 Q8 12 4 10 Q8 14 12 10Z" />
+                            </svg>
+                        </div>
+                        <span
+                            class="text-gold text-xs font-body font-semibold tracking-[0.25em] uppercase block mb-2">PRODUK
+                            KHAS WARGA DESA MEKARLAKSANA</span>
+                        <h2 class="font-display font-bold text-3xl text-primary">Etalase Produk UMKM Lokal</h2>
+                        <p class="text-ink-muted text-sm font-body mt-2">Dukung perekonomian warga lokal. Hubungi
+                            langsung perajin/pembuat via Contact Person (CP WA) yang tertera.</p>
+                    </div>
+                    <!-- Search Desktop -->
+                    <div
+                        class="flex items-center bg-cream border border-outline-light px-4 py-2 rounded-full gap-2 max-w-xs w-full">
+                        <span class="material-symbols-outlined text-ink-light text-[18px]">search</span>
+                        <input id="desktop-search"
+                            class="bg-transparent border-none focus:ring-0 text-sm w-full text-ink placeholder-ink-light font-body"
+                            placeholder="Cari produk UMKM..." type="text" />
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filter-scroll-container -mx-4 md:mx-0 px-4 md:px-0 mb-8 reveal">
+                    <div class="flex flex-nowrap md:flex-wrap gap-2 min-w-max md:min-w-0">
+                        <button onclick="filterCategory('all')" id="filter-all"
+                            class="filter-btn active px-5 py-2 text-xs font-body font-semibold rounded-full border border-primary transition-all whitespace-nowrap">SEMUA
+                            PRODUK (8)</button>
+                        <button onclick="filterCategory('kuliner')" id="filter-kuliner"
+                            class="filter-btn bg-cream text-ink-muted px-5 py-2 text-xs font-body font-semibold rounded-full border border-outline hover:border-primary transition-all whitespace-nowrap">KULINER
+                            DESA</button>
+                        <button onclick="filterCategory('kerajinan')" id="filter-kerajinan"
+                            class="filter-btn bg-cream text-ink-muted px-5 py-2 text-xs font-body font-semibold rounded-full border border-outline hover:border-primary transition-all whitespace-nowrap">KRIYA
+                            &amp; JASA JAHIT</button>
+                        <button onclick="filterCategory('agrikultur')" id="filter-agrikultur"
+                            class="filter-btn bg-cream text-ink-muted px-5 py-2 text-xs font-body font-semibold rounded-full border border-outline hover:border-primary transition-all whitespace-nowrap">PERTANIAN
+                            &amp; TEMBAKAU</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid (8 Real Products) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+
+                    <!-- Product 1: Jasa Jahit Tas -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kerajinan">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/Jasa Jait Tas.PNG" alt="Jasa Jahit Tas Desa Mekarlaksana" />
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                JASA KRIYA</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Usaha
+                                Jahit Lokal</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Jasa Jahit Tas</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Melayani
+                                pembuatan berbagai jenis tas seperti tas sekolah, tas ransel, tote bag, pouch, dan tas
+                                custom sesuai kebutuhan. Dikerjakan dengan rapi dan menggunakan bahan berkualitas.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 100.000 (1 lusin)</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">083832094905</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Jasa Jahit Tas','Perajin Tas Mekarlaksana','6283832094905')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Penjahit Pakaian -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kerajinan">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/Penjahit pakaian.PNG" alt="Penjahit Pakaian Desa Mekarlaksana" />
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                JASA BUSANA</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Penjahit
+                                Berpengalaman</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Penjahit Pakaian</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Melayani jasa
+                                jahit pakaian pria, wanita, maupun anak-anak dengan hasil rapi dan presisi. Menerima
+                                seragam, kemeja, gamis, celana, kebaya, hingga custom.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 50.000 - Rp 170.000</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">0882000200210</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Penjahit Pakaian','Penjahit Pakaian Mekarlaksana','62882000200210')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: Jaring Cuci Piring -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kerajinan">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/Jaring Cuci Piring.PNG" alt="Jaring Cuci Piring" />
+                            <div
+                                class="absolute top-3 left-3 bg-primary-light text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                PERALATAN RUMAH</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Perajin
+                                Alat Dapur</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Jaring Cuci Piring</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Jaring cuci
+                                piring berkualitas yang efektif mengangkat noda membandel pada peralatan dapur. Material
+                                kuat, tahan lama, dan nyaman digunakan untuk panci, piring, serta gelas.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Tanya via CP</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">088220792640</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Jaring Cuci Piring','Perajin Jaring Cuci Piring','6288220792640')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4: Cempal (Lap Serbaguna) -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kerajinan">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/Cempal (Kain Lap Serbaguna).jpeg" alt="Cempal Lap Serbaguna" />
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                KAIN LAP RUMAH</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Kriya
+                                Kain Warga</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Cempal (Kain Lap Serbaguna)
+                            </h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Cempal merupakan
+                                kain lap serbaguna buatan warga dengan daya serap tinggi dan tahan lama. Jahitan rapi,
+                                nyaman digunakan membersihkan peralatan dapur dan meja.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 15.000 (1 Kodi)</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">0881022075341</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Cempal Kain Lap Serbaguna','Perajin Cempal Mekarlaksana','62881022075341')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5: Keset -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kerajinan">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/keset.jpeg" alt="Keset Rumahan Mekarlaksana" />
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                KERAJINAN RUMAH</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Kriya
+                                Rumahan</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Keset Rumahan</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Keset rumahan
+                                yang dibuat rapi menggunakan bahan kuat dengan daya serap yang baik. Tersedia dalam
+                                berbagai warna dan motif menarik untuk pintu &amp; kamar mandi.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 180.000 (1 Kodi)</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">08817899051</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Keset Rumahan','Perajin Keset Mekarlaksana','628817899051')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6: Kicimpring -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kuliner">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/kicimpring.png" alt="Kicimpring Singkong Sunda" />
+                            <div
+                                class="absolute top-3 left-3 bg-gold text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                KULINER KHAS</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Camilan
+                                Olahan Singkong</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Kicimpring Tradisional</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Kicimpring
+                                tradisional khas Sunda terbuat dari singkong pilihan dengan cita rasa gurih dan renyah.
+                                Diproses secara higienis, cocok untuk oleh-oleh daerah.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 5.000 (10 pcs)</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">08814032360</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Kicimpring Tradisional','Pembuat Kicimpring Mekarlaksana','628814032360')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7: Tembakau / Bako -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="agrikultur">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/Tembakau.jpeg" alt="Tembakau Bako Olahan Petani" />
+                            <div
+                                class="absolute top-3 left-3 bg-primary text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                HASIL BUMI</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Petani
+                                Lokal Mekarlaksana</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Tembakau / Bako Pilihan</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Tembakau hasil
+                                budidaya dan pengolahan petani lokal Mekarlaksana dengan kualitas pilihan, aroma khas
+                                yang kuat, serta cita rasa legit dan nikmat.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 50.000 - Rp 85.000 / Kg</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">08812287926</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Tembakau / Bako Pilihan','Petani Tembakau Mekarlaksana','628812287926')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8: Peuyeum (Tape Singkong) -->
+                    <div class="product-card flex flex-col bg-white border border-outline-light rounded-2xl overflow-hidden shadow-sm"
+                        data-category="kuliner">
+                        <div class="aspect-square overflow-hidden relative bg-cream">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                src="aset umkm web/tape singkong atau peuyeum.png" alt="Peuyeum Tape Singkong" />
+                            <div
+                                class="absolute top-3 left-3 bg-gold text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-wider rounded-full">
+                                KULINER FERMENTASI</div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <span
+                                class="text-earth text-[11px] font-body font-semibold uppercase tracking-wider mb-1">Olahan
+                                Singkong Manis</span>
+                            <h4 class="font-display font-bold text-primary text-base mb-2">Peuyeum (Tape Singkong)</h4>
+                            <p class="text-ink-muted text-xs font-body leading-relaxed flex-grow mb-3">Peuyeum singkong
+                                khas yang dibuat dari singkong pilihan melalui fermentasi alami. Tekstur lembut, rasa
+                                manis khas, dan aroma wangi menggugah selera.</p>
+                            <div class="pt-3 border-t border-outline-light space-y-2 mt-auto">
+                                <div class="bg-cream rounded-lg p-2 text-xs font-body space-y-1">
+                                    <div class="flex justify-between"><span class="text-ink-light">Harga:</span><span
+                                            class="font-bold text-primary">Rp 15.000 / Kg</span></div>
+                                    <div class="flex justify-between"><span class="text-ink-light">CP WA:</span><span
+                                            class="font-semibold text-earth">083175845163</span></div>
+                                </div>
+                                <button
+                                    onclick="orderProduct('Peuyeum Tape Singkong','Pembuat Peuyeum Mekarlaksana','6283175845163')"
+                                    class="w-full bg-primary hover:bg-primary-dim text-white py-2 text-xs font-body font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">chat</span> HUBUNGI PENJUAL (WA)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No Results -->
+                    <div id="no-results" class="hidden col-span-full text-center py-20">
+                        <span
+                            class="material-symbols-outlined text-[52px] text-outline-light block mb-3">search_off</span>
+                        <p class="text-ink-muted font-body font-medium">Produk UMKM yang Anda cari tidak ditemukan.</p>
+                    </div>
+                </div>
+                <!-- Mobile Swipe Hint -->
+                <p class="flex sm:hidden items-center justify-center gap-1.5 mt-4 text-ink-light text-xs font-body">
+                    <span class="material-symbols-outlined text-[15px]">swipe</span> Geser untuk melihat semua produk
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. POTENSI DESA & DOKUMENTASI MEDIA ==================== -->
+        <section id="potensi" class="py-20 md:py-28 bg-cream-dark relative overflow-hidden batik-bg">
+            <div class="max-w-7xl mx-auto px-6 md:px-16 relative z-10">
+                <div class="text-center mb-14 reveal">
+                    <div class="ornament-divider mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#C8921A">
+                            <path d="M12 2 Q14 8 12 14 Q10 8 12 2Z" />
+                            <path d="M12 10 Q16 12 20 10 Q16 14 12 10Z" />
+                            <path d="M12 10 Q8 12 4 10 Q8 14 12 10Z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="text-gold text-xs font-body font-semibold tracking-[0.25em] uppercase block mb-3">POTENSI
+                        &amp; KEAHLIAN LOKAL DESA</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-primary">Kekayaan Alam, Pertanian &amp;
+                        Seni Budaya</h2>
+                    <p class="text-ink-muted text-sm font-body mt-4 max-w-xl mx-auto">Potensi unggulan masyarakat Desa
+                        Mekarlaksana yang menjadi daya tarik pariwisata, pertanian tembakau, serta pelestarian warisan
+                        budaya.</p>
+                    <div class="w-16 h-0.5 bg-gold mx-auto mt-4"></div>
+                </div>
+
+                <!-- 3 Major Local Potensial Cards with Direct Playable MP4 Video & Poster Support -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+                    <!-- Potensi 1: Tembakau / Bako -->
+                    <div
+                        class="bg-white border border-outline-light rounded-2xl overflow-hidden shadow-md flex flex-col reveal">
+                        <div class="aspect-video relative overflow-hidden bg-primary/10 group">
+                            <video controls poster="potensi desa/tembakau1.jpg" preload="metadata"
+                                class="w-full h-full object-cover">
+                                <source src="potensi desa/Tembakau.mp4" type="video/mp4" />
+                                Browser Anda tidak mendukung pemutar video HTML5.
+                            </video>
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-widest rounded-full pointer-events-none z-10 shadow">
+                                PERTANIAN UNGGULAN</div>
+                            <button
+                                onclick="playVideoModal('potensi desa/Tembakau.mp4', 'Komoditas Tembakau / Bako Desa Mekarlaksana')"
+                                class="absolute top-3 right-3 bg-black/60 hover:bg-gold text-white text-xs font-body font-semibold p-1.5 rounded-lg shadow flex items-center justify-center transition-transform hover:scale-110 z-10"
+                                title="Putar Layar Penuh">
+                                <span class="material-symbols-outlined text-[18px]">fullscreen</span>
+                            </button>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-gold text-xs font-body font-bold uppercase tracking-wider mb-1">KOMODITAS
+                                KHAS &middot; PETANI LOKAL</span>
+                            <h3 class="font-display font-bold text-primary text-xl mb-3">Tembakau / Bako</h3>
+                            <p class="text-ink-muted text-sm font-body leading-relaxed flex-grow">
+                                Tembakau menjadi salah satu potensi pertanian utama yang dikembangkan oleh masyarakat
+                                Desa Mekarlaksana. Dibudidayakan dan diolah oleh petani lokal, tembakau ini memiliki
+                                kualitas pilihan dengan karakter aroma yang khas serta cita rasa yang lebih legit dan
+                                kuat. Potensi tembakau tidak hanya menjadi bagian dari kekayaan pertanian desa, tetapi
+                                juga turut mendukung mata pencaharian dan perekonomian masyarakat setempat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Potensi 2: Paguron Pencak Silat -->
+                    <div
+                        class="bg-white border border-outline-light rounded-2xl overflow-hidden shadow-md flex flex-col reveal reveal-delay-1">
+                        <div class="aspect-video relative overflow-hidden bg-silat/10 group">
+                            <video controls poster="potensi desa/silat.jpg" preload="metadata"
+                                class="w-full h-full object-cover object-[center_20%]">
+                                <source src="potensi desa/Paguron Pencak Silat Putra Mekar Panggugah.mp4"
+                                    type="video/mp4" />
+                                Browser Anda tidak mendukung pemutar video HTML5.
+                            </video>
+                            <div
+                                class="absolute top-3 left-3 bg-silat text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-widest rounded-full pointer-events-none z-10 shadow">
+                                SENI BELA DIRI</div>
+                            <button
+                                onclick="playVideoModal('potensi desa/Paguron Pencak Silat Putra Mekar Panggugah.mp4', 'Paguron Pencak Silat Putra Mekar Panggugah')"
+                                class="absolute top-3 right-3 bg-black/60 hover:bg-silat text-white text-xs font-body font-semibold p-1.5 rounded-lg shadow flex items-center justify-center transition-transform hover:scale-110 z-10"
+                                title="Putar Layar Penuh">
+                                <span class="material-symbols-outlined text-[18px]">fullscreen</span>
+                            </button>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-silat text-xs font-body font-bold uppercase tracking-wider mb-1">WARISAN
+                                LELUHUR SUNDA</span>
+                            <h3 class="font-display font-bold text-primary text-xl mb-3">Paguron Pencak Silat Putra
+                                Mekar Panggugah</h3>
+                            <p class="text-ink-muted text-sm font-body leading-relaxed flex-grow">
+                                Paguron Pencak Silat Putra Mekar Panggugah merupakan salah satu potensi seni dan budaya
+                                yang berkembang pesat di Desa Mekarlaksana. Selain menjadi wadah untuk melestarikan seni
+                                bela diri tradisional Sunda, paguron ini turut menanamkan nilai kedisiplinan,
+                                keberanian, tanggung jawab, dan kebersamaan kepada generasi muda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Potensi 3: Seni Calung Saung Aki -->
+                    <div
+                        class="bg-white border border-outline-light rounded-2xl overflow-hidden shadow-md flex flex-col reveal reveal-delay-2">
+                        <div class="aspect-video relative overflow-hidden bg-primary/10 group">
+                            <video controls poster="potensi desa/calung.jpeg" preload="metadata"
+                                class="w-full h-full object-cover">
+                                <source src="potensi desa/Seni Calung Saung Aki.mp4" type="video/mp4" />
+                                Browser Anda tidak mendukung pemutar video HTML5.
+                            </video>
+                            <div
+                                class="absolute top-3 left-3 bg-earth text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-widest rounded-full pointer-events-none z-10 shadow">
+                                MUSIK TRADISIONAL</div>
+                            <button
+                                onclick="playVideoModal('potensi desa/Seni Calung Saung Aki.mp4', 'Kesenian Calung Saung Aki Desa Mekarlaksana')"
+                                class="absolute top-3 right-3 bg-black/60 hover:bg-gold text-white text-xs font-body font-semibold p-1.5 rounded-lg shadow flex items-center justify-center transition-transform hover:scale-110 z-10"
+                                title="Putar Layar Penuh">
+                                <span class="material-symbols-outlined text-[18px]">fullscreen</span>
+                            </button>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-earth text-xs font-body font-bold uppercase tracking-wider mb-1">ALAT
+                                MUSIK BAMBU SUNDA</span>
+                            <h3 class="font-display font-bold text-primary text-xl mb-3">Seni Calung Saung Aki</h3>
+                            <p class="text-ink-muted text-sm font-body leading-relaxed flex-grow">
+                                Seni calung merupakan salah satu kesenian tradisional yang menjadi bagian dari kekayaan
+                                budaya masyarakat Desa Mekarlaksana. Dengan alunan alat musik bambu yang khas, Calung
+                                Saung Aki menghadirkan suasana yang sederhana namun sarat akan nilai budaya Sunda,
+                                mempertahankan dan mengenalkan kesenian tradisional kepada generasi muda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ekowisata Alam Additional Section with Real Photos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                    <div
+                        class="potensi-card relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg cursor-pointer reveal">
+                        <img class="card-img w-full h-full object-cover" src="potensi desa/wisata ciponang.jpeg"
+                            alt="Kampung Wisata Cilopang Mekarlaksana" />
+                        <div
+                            class="absolute top-4 left-4 bg-gold text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-widest rounded-full shadow">
+                            EKOWISATA ALAM</div>
+                        <div class="card-overlay absolute inset-0 bg-primary/85 flex flex-col justify-end p-6">
+                            <h3 class="font-display font-bold text-white text-xl mb-2">Kampung Wisata Cilopang</h3>
+                            <p class="text-white/80 text-xs font-body leading-relaxed">Destinasi ekowisata pedesaan yang
+                                menyajikan pemandangan danau dan pegunungan asri, pepohonan rindang, serta dermaga saung
+                                lesehan tradisional untuk rekreasi keluarga.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="potensi-card relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg cursor-pointer reveal reveal-delay-1">
+                        <img class="card-img w-full h-full object-cover" src="potensi desa/pangradinan.jpg"
+                            alt="Gunung Pangradinan Cikancung" />
+                        <div
+                            class="absolute top-4 left-4 bg-gold text-white text-[10px] font-body font-bold px-3 py-1 uppercase tracking-widest rounded-full shadow">
+                            DESTINASI HIKING</div>
+                        <div class="card-overlay absolute inset-0 bg-primary/85 flex flex-col justify-end p-6">
+                            <h3 class="font-display font-bold text-white text-xl mb-2">Gunung Pangradinan</h3>
+                            <p class="text-white/80 text-xs font-body leading-relaxed">Destinasi bukit savana hijau
+                                populer di wilayah Cikancung. Menawarkan pemandangan sunset &amp; sunrise eksotis, jalur
+                                hiking ramah pemula, dan area camping yang membentang luas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROFIL, GEOGRAFI & PETA DESA ==================== -->
+        <section id="profil" class="py-16 md:py-24 bg-parchment relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 md:px-16 relative z-10">
+                <!-- Section Header -->
+                <div class="text-center mb-8 md:mb-10 reveal">
+                    <div class="ornament-divider mb-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#C8921A">
+                            <path d="M12 2 Q14 8 12 14 Q10 8 12 2Z" />
+                            <path d="M12 10 Q16 12 20 10 Q16 14 12 10Z" />
+                            <path d="M12 10 Q8 12 4 10 Q8 14 12 10Z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="text-gold text-xs font-body font-semibold tracking-[0.25em] uppercase block mb-2">INFORMASI
+                        RESMI DESA</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-primary">Profil Desa Mekarlaksana</h2>
+                    <div class="w-16 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+
+                    <!-- TAB SWITCHER - Mobile Friendly -->
+                    <div class="profil-tab-container">
+                        <button onclick="switchProfilTab('geografi')" id="tab-btn-geografi"
+                            class="profil-tab-btn active flex-shrink-0 px-5 md:px-6 py-2.5 text-xs font-body font-bold rounded-full border transition-all flex items-center gap-1.5 whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[16px]">map</span> PROFIL &amp; PETA DESA
+                        </button>
+                        <button onclick="switchProfilTab('sejarah')" id="tab-btn-sejarah"
+                            class="profil-tab-btn bg-transparent text-ink-muted flex-shrink-0 px-5 md:px-6 py-2.5 text-xs font-body font-bold rounded-full border border-transparent hover:border-outline transition-all flex items-center gap-1.5 whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[16px]">history_edu</span> SEJARAH PEMIMPIN
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT 1: PROFIL & PETA -->
+                <div id="tab-content-geografi" class="block">
+
+                    <!-- Quote Banner: Makna Nama Desa -->
+                    <div class="profil-quote-banner rounded-2xl md:rounded-3xl p-6 md:p-10 mb-8 md:mb-10 reveal">
+                        <div class="relative z-10">
+                            <p
+                                class="text-gold/80 text-[10px] font-body font-semibold tracking-[0.2em] uppercase mb-4 text-center sm:text-left">
+                                &#10022; MAKNA NAMA DESA &middot; BERDIRI SEJAK 1984</p>
+
+                            <div
+                                class="flex flex-col sm:flex-row items-center sm:items-end gap-4 sm:gap-5 justify-center sm:justify-start text-center sm:text-left">
+                                <div>
+                                    <div
+                                        class="font-display italic font-bold text-3xl md:text-4xl text-gold-light leading-none">
+                                        Mekar</div>
+                                    <div class="text-white/55 text-xs font-body mt-1.5">Tumbuh &amp; Berkembang</div>
+                                </div>
+                                <div class="text-white/25 font-display font-bold text-4xl hidden sm:block pb-5">+</div>
+                                <div>
+                                    <div
+                                        class="font-display italic font-bold text-3xl md:text-4xl text-gold-light leading-none">
+                                        Laksana</div>
+                                    <div class="text-white/55 text-xs font-body mt-1.5">Nyata &amp; Sesungguhnya</div>
+                                </div>
+                                <div class="text-white/25 font-display font-bold text-4xl hidden sm:block pb-5">=</div>
+                                <div class="sm:flex-1">
+                                    <div class="font-display font-bold text-xl md:text-2xl text-white leading-snug">
+                                        &ldquo;Desa yang Tumbuh<br class="hidden md:block" /> Secara Nyata&rdquo;</div>
+                                    <div class="text-white/50 text-xs font-body mt-1.5">Pemekaran dari Desa Cihanyir
+                                        &middot; Kec. Cikancung, Kab. Bandung</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Row: 4 cards with icons -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mb-8 md:mb-10 reveal">
+                        <div
+                            class="stat-card bg-white rounded-2xl p-4 md:p-6 text-center shadow-sm border border-outline-light">
+                            <div
+                                class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <span class="material-symbols-outlined text-primary text-[20px]">terrain</span>
+                            </div>
+                            <div
+                                class="font-display font-bold text-3xl md:text-4xl text-primary flex items-end justify-center gap-0.5">
+                                <span class="count-up" data-target="717">0</span><span
+                                    class="text-gold text-lg">+</span>
+                            </div>
+                            <div class="text-ink-light text-[11px] font-body uppercase tracking-wider mt-1.5">Hektare
+                                Luas Wilayah</div>
+                        </div>
+                        <div
+                            class="stat-card bg-white rounded-2xl p-4 md:p-6 text-center shadow-sm border border-outline-light">
+                            <div class="w-10 h-10 bg-earth/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <span class="material-symbols-outlined text-earth text-[20px]">holiday_village</span>
+                            </div>
+                            <div class="font-display font-bold text-3xl md:text-4xl text-primary">
+                                <span class="count-up" data-target="4">0</span>
+                            </div>
+                            <div class="text-ink-light text-[11px] font-body uppercase tracking-wider mt-1.5">Dusun
+                            </div>
+                        </div>
+                        <div
+                            class="stat-card bg-white rounded-2xl p-4 md:p-6 text-center shadow-sm border border-outline-light">
+                            <div class="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <span class="material-symbols-outlined text-gold text-[20px]">account_balance</span>
+                            </div>
+                            <div class="font-display font-bold text-2xl md:text-3xl text-primary leading-tight">
+                                9 <span class="text-gold text-sm font-body">RW</span><br /><span
+                                    class="text-2xl md:text-3xl">34</span> <span
+                                    class="text-gold text-sm font-body">RT</span>
+                            </div>
+                            <div class="text-ink-light text-[11px] font-body uppercase tracking-wider mt-1.5">
+                                Administrasi</div>
+                        </div>
+                        <div
+                            class="stat-card bg-white rounded-2xl p-4 md:p-6 text-center shadow-sm border border-outline-light">
+                            <div
+                                class="w-10 h-10 bg-primary-light/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <span class="material-symbols-outlined text-primary-light text-[20px]">storefront</span>
+                            </div>
+                            <div
+                                class="font-display font-bold text-3xl md:text-4xl text-primary flex items-end justify-center gap-0.5">
+                                <span class="count-up" data-target="8">0</span><span class="text-gold text-lg">+</span>
+                            </div>
+                            <div class="text-ink-light text-[11px] font-body uppercase tracking-wider mt-1.5">Usaha
+                                Lokal UMKM</div>
+                        </div>
+                    </div>
+
+                    <!-- Two-column: Narasi + Peta -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-[1fr_420px] gap-6 md:gap-10 items-start">
+
+                        <!-- Left: Narrative + Batas Wilayah -->
+                        <div class="space-y-6 reveal">
+                            <div class="space-y-4">
+                                <p class="text-ink-muted leading-relaxed text-base font-body">
+                                    Terletak di <strong class="text-primary font-semibold">Kecamatan Cikancung,
+                                        Kabupaten Bandung</strong>, sekitar 3 km ke arah timur dari kota kecamatan. Desa
+                                    Mekarlaksana lahir pada tahun 1984 sebagai hasil pemekaran dari Desa Cihanyir.
+                                </p>
+                                <p class="text-ink-muted leading-relaxed text-sm font-body">
+                                    Desa ini memiliki luas wilayah &plusmn; 717.4384 Hektare, dihiasi hamparan
+                                    perbukitan hijau, perkebunan tembakau unggulan, serta kehidupan warga yang memegang
+                                    teguh kearifan lokal.
+                                </p>
+                            </div>
+
+                            <!-- Batas Wilayah -->
+                            <div>
+                                <h3 class="font-display font-bold text-base text-primary flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-earth text-[20px]">explore</span> Batas
+                                    Wilayah Desa
+                                </h3>
+                                <div class="batas-grid">
+                                    <div
+                                        class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-outline-light shadow-sm">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                            <span class="text-primary font-body font-bold text-[11px]">B</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="text-[10px] font-body font-bold text-primary uppercase tracking-wider">
+                                                Barat</div>
+                                            <div class="text-ink-muted text-xs font-body leading-tight mt-0.5">Desa
+                                                Ciluluk (Kec. Cikancung)</div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-outline-light shadow-sm">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-earth/10 flex items-center justify-center flex-shrink-0">
+                                            <span class="text-earth font-body font-bold text-[11px]">T</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="text-[10px] font-body font-bold text-earth uppercase tracking-wider">
+                                                Timur</div>
+                                            <div class="text-ink-muted text-xs font-body leading-tight mt-0.5">Desa
+                                                Rancasalak &amp; Jangkurang (Leles, Garut)</div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-outline-light shadow-sm">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0">
+                                            <span class="text-gold-dark font-body font-bold text-[11px]">U</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="text-[10px] font-body font-bold text-gold-dark uppercase tracking-wider">
+                                                Utara</div>
+                                            <div class="text-ink-muted text-xs font-body leading-tight mt-0.5">Desa
+                                                Cihanyir &amp; Desa Cikancung</div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-outline-light shadow-sm">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-primary-light/10 flex items-center justify-center flex-shrink-0">
+                                            <span class="text-primary-light font-body font-bold text-[11px]">S</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="text-[10px] font-body font-bold text-primary-light uppercase tracking-wider">
+                                                Selatan</div>
+                                            <div class="text-ink-muted text-xs font-body leading-tight mt-0.5">Desa
+                                                Srirahayu &amp; Desa Drawati (Paseh)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Peta Desa Card -->
+                        <div class="reveal reveal-delay-1">
+                            <div
+                                class="bg-white border-2 border-gold/40 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg">
+                                <!-- Map Header -->
+                                <div
+                                    class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-primary to-primary-dim">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-gold text-[20px]">map</span>
+                                        <span class="text-white font-body font-bold text-sm">Peta Wilayah Desa</span>
+                                    </div>
+                                    <span
+                                        class="bg-gold text-white text-[10px] font-body font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow">SATELIT
+                                        2026</span>
+                                </div>
+                                <!-- Map Image -->
+                                <div class="relative group cursor-pointer overflow-hidden bg-black/5"
+                                    onclick="openImageModal('peta desa_page-0001.jpg', 'Peta Satelit Wilayah Desa Mekarlaksana (Skala 1:25.000)')">
+                                    <img src="peta desa_page-0001.jpg"
+                                        alt="Peta Satelit Desa Mekarlaksana Cikancung Bandung"
+                                        class="w-full h-auto object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                                    <div
+                                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                        <div
+                                            class="bg-white/90 text-primary font-body font-bold text-sm px-4 py-2 rounded-full flex items-center gap-2 shadow">
+                                            <span class="material-symbols-outlined text-[18px]">zoom_in</span> Lihat
+                                            Full HD
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Map Footer -->
+                                <div class="p-4 bg-cream/60 border-t border-outline-light space-y-2.5">
+                                    <div class="flex justify-between text-xs font-body text-ink-muted">
+                                        <span>Skala:</span><strong class="text-primary">1 : 25.000 (GeoIT)</strong>
+                                    </div>
+                                    <div class="flex justify-between text-xs font-body text-ink-muted">
+                                        <span>Penyusun:</span><span class="font-semibold text-earth text-right">KKN Kel.
+                                            12 UKRI Bandung</span>
+                                    </div>
+                                    <div class="flex gap-2 pt-0.5">
+                                        <button
+                                            onclick="openImageModal('peta desa_page-0001.jpg', 'Peta Satelit Wilayah Desa Mekarlaksana (Skala 1:25.000)')"
+                                            class="flex-1 bg-primary hover:bg-primary-dim text-white text-xs font-body font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all hover:scale-[1.02]">
+                                            <span class="material-symbols-outlined text-[16px]">zoom_in</span> TAMPILAN
+                                            HD
+                                        </button>
+                                        <a href="peta desa_page-0001.jpg" download="Peta_Desa_Mekarlaksana_2026.jpg"
+                                            class="bg-cream hover:bg-cream-dark text-ink border border-outline text-xs font-body font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+                                            <span class="material-symbols-outlined text-[16px]">download</span> Unduh
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT 2: SEJARAH PEMIMPIN -->
+                <div id="tab-content-sejarah" class="hidden">
+                    <div class="text-center mb-8">
+                        <span
+                            class="text-gold text-xs font-body font-semibold tracking-[0.2em] uppercase block mb-2">REKAM
+                            JEJAK KEPEMIMPINAN (1984 - SEKARANG)</span>
+                        <p class="text-ink-muted text-sm font-body max-w-lg mx-auto">Perjalanan kepemimpinan Kepala Desa
+                            &amp; Pejabat Sementara Desa Mekarlaksana sejak pemekaran tahun 1984.</p>
+                    </div>
+
+                    <div class="relative max-w-3xl mx-auto">
+                        <div
+                            class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-gold via-outline to-transparent transform md:-translate-x-px">
+                        </div>
+                        <div class="space-y-6" id="timeline-container">
+                            <div class="timeline-item relative flex gap-4 md:gap-0 md:even:flex-row-reverse">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pr-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">1984 &ndash;
+                                        1990</span>
+                                    <h4 class="font-display font-bold text-primary text-base mt-1">Sdr. DAYAT HIDAYAT
+                                    </h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Kepala Desa pertama
+                                        dalam sejarah Desa Mekarlaksana setelah pemekaran dari Desa Cihanyir tahun 1984.
+                                    </p>
+                                    <span
+                                        class="inline-block mt-2 text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-body">KEPALA
+                                        DESA PERTAMA</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0 md:flex-row-reverse">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-outline border-4 border-cream z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-ink-light"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pl-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-ink-light text-xs font-semibold tracking-wider uppercase">1991
+                                        &ndash; 1992</span>
+                                    <h4 class="font-display font-bold text-ink text-base mt-1">Pemerintahan Kecamatan
+                                        Cikancung</h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Pemerintahan
+                                        sementara oleh jajaran Pemkec Cikancung dalam masa transisi kepemimpinan desa.
+                                    </p>
+                                    <span
+                                        class="inline-block mt-2 text-[10px] bg-cream border border-outline text-ink-muted px-2 py-0.5 rounded-full font-body">PEMERINTAHAN
+                                        SEMENTARA</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pr-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">1992 &ndash;
+                                        1998</span>
+                                    <h4 class="font-display font-bold text-primary text-base mt-1">Sdr. AHMAD SOLIHIN
+                                    </h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Terpilih melalui
+                                        proses Pemilihan Kepala Desa (Pilkades) secara langsung oleh masyarakat.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0 md:flex-row-reverse">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pl-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">1999 &ndash;
+                                        2005</span>
+                                    <h4 class="font-display font-bold text-primary text-base mt-1">Sdr. SITI SADIAH
+                                        GUSTINI</h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Kepala Desa
+                                        perempuan pertama dalam sejarah Desa Mekarlaksana.</p>
+                                    <span
+                                        class="inline-block mt-2 text-[10px] bg-silat/10 text-silat px-2 py-0.5 rounded-full font-body">KADES
+                                        PEREMPUAN PERTAMA</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-outline border-4 border-cream z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-ink-light"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pr-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-ink-light text-xs font-semibold tracking-wider uppercase">2005
+                                        &ndash; 2007</span>
+                                    <h4 class="font-display font-bold text-ink text-base mt-1">PJS Sdr. TATANG</h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Pejabat Sementara
+                                        (PJS) dari unsur Sekretaris Desa Mekarlaksana.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0 md:flex-row-reverse">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pl-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">2007 &ndash;
+                                        2012</span>
+                                    <h4 class="font-display font-bold text-primary text-base mt-1">Sdr. JAJANG SURYADI
+                                    </h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Terpilih melalui
+                                        Pemilihan Kepala Desa &mdash; Periode Pertama kepemimpinan beliau.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pr-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">2012 &ndash;
+                                        2018</span>
+                                    <h4 class="font-display font-bold text-primary text-base mt-1">Sdr. CACA</h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Memimpin jalannya
+                                        Pemerintahan Desa Mekarlaksana hingga akhir masa jabatan tahun 2018.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0 md:flex-row-reverse">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-outline border-4 border-cream z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-ink-light"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pl-10 bg-white border border-outline-light rounded-xl p-4 shadow-sm">
+                                    <span
+                                        class="text-ink-light text-xs font-semibold tracking-wider uppercase">2019</span>
+                                    <h4 class="font-display font-bold text-ink text-base mt-1">PJS Sdr. ASEP SAEPUL
+                                        BAHRI</h4>
+                                    <p class="text-ink-light text-xs font-body mt-1 leading-relaxed">Pejabat Sementara
+                                        dari unsur Pegawai Negeri Sipil (PNS) Kecamatan Cikancung.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item relative flex gap-4 md:gap-0">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-gold border-4 border-primary z-10 mt-1 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                                </div>
+                                <div
+                                    class="ml-4 md:ml-0 md:w-5/12 md:pr-10 bg-primary text-white rounded-xl p-4 shadow-md border border-gold/30">
+                                    <span class="text-gold text-xs font-semibold tracking-wider uppercase">2019 &ndash;
+                                        SEKARANG</span>
+                                    <h4 class="font-display font-bold text-white text-base mt-1">Sdr. H. JAJANG SURYADI,
+                                        S.Sos</h4>
+                                    <p class="text-white/75 text-xs font-body mt-1 leading-relaxed">Terpilih kembali
+                                        memimpin Desa Mekarlaksana dengan visi kemajuan dan kesejahteraan desa yang
+                                        nyata.</p>
+                                    <span
+                                        class="inline-block mt-2 text-[10px] bg-gold text-primary px-2 py-0.5 rounded-full font-semibold font-body">&starf;
+                                        KEPALA DESA SAAT INI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. FOOTER / HUMAS DESA ==================== -->
+    <footer id="kontak" class="relative bg-primary overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.06]"
+            style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23C8921A' stroke-width='1'%3E%3Cellipse cx='40' cy='10' rx='4' ry='8'/%3E%3Cellipse cx='40' cy='30' rx='3' ry='7'/%3E%3Cpath d='M40 2 Q45 10 40 18'/%3E%3Cpath d='M40 2 Q35 10 40 18'/%3E%3Cpath d='M37 12 Q30 14 28 20'/%3E%3Cpath d='M43 12 Q50 14 52 20'/%3E%3C/g%3E%3C/svg%3E&quot;); background-size: 80px 80px;">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-16 py-16 md:py-20">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-bold text-2xl text-white tracking-tight">DESA MEKARLAKSANA</span>
+                        <span class="text-[10px] text-gold tracking-widest uppercase font-body mt-1">Portal Resmi UMKM
+                            &amp; Potensi Desa &middot; Kec. Cikancung</span>
+                    </div>
+                    <p class="text-white/60 text-sm font-body leading-relaxed max-w-xs">
+                        Portal pengenal resmi komoditas UMKM &amp; potensi Desa Mekarlaksana &mdash; wadah informasi
+                        pariwisata, pertanian tembakau, seni budaya pencak silat, calung, serta karya produk warga desa.
+                    </p>
+                    <div class="bg-black/20 border border-white/10 rounded-xl p-4 space-y-1 text-xs font-body">
+                        <p class="text-gold font-semibold uppercase tracking-wider mb-2">Kantor Pemerintah Desa
+                            Mekarlaksana</p>
+                        <p class="text-white/70">Jl. Raya Cikancung - Leles, Dusun II</p>
+                        <p class="text-white/70">Kecamatan Cikancung, Kabupaten Bandung</p>
+                        <p class="text-white/70">Jawa Barat 40396</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-gold text-xs font-body font-bold uppercase tracking-widest">Humas Desa</h4>
+                    <a class="flex items-center gap-2 text-white/70 hover:text-white text-sm font-body transition-colors"
+                        href="https://wa.me/6283817421740?text=Halo%20Humas%20Pemdes%20Mekarlaksana,%20saya%20ingin%20bertanya%20mengenai%20informasi%20desa..."
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="material-symbols-outlined text-[16px] text-wa-green">chat</span> WA Humas Desa
+                    </a>
+                    <a class="flex items-center gap-2 text-white/70 hover:text-white text-sm font-body transition-colors"
+                        href="mailto:desawisatamekarlaksana@gmail.com">
+                        <span class="material-symbols-outlined text-[16px] text-gold">mail</span>
+                        desawisatamekarlaksana@gmail.com
+                    </a>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <h4 class="text-gold text-xs font-body font-bold uppercase tracking-widest">Potensi Desa</h4>
+                        <a class="block text-white/70 hover:text-white text-sm font-body transition-colors"
+                            href="#potensi" onclick="scrollToSection('potensi'); return false;">Tembakau / Bako</a>
+                        <a class="block text-white/70 hover:text-white text-sm font-body transition-colors"
+                            href="#potensi" onclick="scrollToSection('potensi'); return false;">Pencak Silat Putra
+                            Mekar</a>
+                        <a class="block text-white/70 hover:text-white text-sm font-body transition-colors"
+                            href="#potensi" onclick="scrollToSection('potensi'); return false;">Calung Saung Aki</a>
+                        <a class="block text-white/70 hover:text-white text-sm font-body transition-colors"
+                            href="#potensi" onclick="scrollToSection('potensi'); return false;">Gunung Pangradinan</a>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="text-gold text-xs font-body font-bold uppercase tracking-widest mb-2">Jam Pelayanan
+                        </h4>
+                        <p class="text-white/60 text-xs font-body">Senin &ndash; Kamis: 08.00 &ndash; 15.00 WIB</p>
+                        <p class="text-white/60 text-xs font-body">Jumat: 08.00 &ndash; 11.30 WIB</p>
+                        <p class="text-white/60 text-xs font-body">Sabtu &ndash; Minggu: Libur</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 text-center">
+                <p class="text-white/40 text-xs font-body">&copy; 2026 Pemerintah Desa Mekarlaksana &middot; Kecamatan
+                    Cikancung &middot; Kabupaten Bandung &middot; Jawa Barat</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WA BUTTON ==================== -->
+    <a href="https://wa.me/6283817421740?text=Halo%20Humas%20Desa%20Mekarlaksana,%20saya%20ingin%20bertanya%20mengenai%20layanan/potensi%20desa..."
+        target="_blank" rel="noopener noreferrer"
+        class="wa-float-btn fixed bottom-6 right-6 z-50 bg-wa-green text-white w-14 h-14 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-300 group"
+        aria-label="Hubungi Humas Desa di WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-6 h-6 fill-current">
+            <path
+                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+        </svg>
+        <span
+            class="absolute right-16 bg-primary text-white text-xs px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none font-body border border-gold/30">
+            Humas Desa Mekarlaksana
+        </span>
+    </a>
+
+    <!-- ==================== VIDEO MODAL ==================== -->
+    <div id="video-modal"
+        class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div
+            class="relative w-full max-w-4xl bg-primary rounded-2xl overflow-hidden shadow-2xl border border-gold/30 flex flex-col">
+            <div class="flex items-center justify-between p-4 bg-black/30 border-b border-white/10">
+                <h3 id="video-modal-title" class="text-white font-display font-bold text-lg">Video Dokumentasi Potensi
+                </h3>
+                <button onclick="closeVideoModal()" class="text-white/70 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <div class="aspect-video bg-black flex items-center justify-center">
+                <video id="video-player" class="w-full h-full" controls preload="metadata"></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+    <div id="image-modal"
+        class="fixed inset-0 z-[110] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300"
+        onclick="if(event.target===this) closeImageModal();">
+        <div
+            class="relative max-w-5xl w-full bg-primary rounded-2xl overflow-hidden shadow-2xl border border-gold/40 flex flex-col">
+            <div class="flex items-center justify-between p-4 bg-black/40 border-b border-white/10">
+                <h3 id="image-modal-title" class="text-white font-display font-bold text-base md:text-lg">Pratinjau Peta
+                    Desa HD</h3>
+                <button onclick="closeImageModal()" class="text-white/70 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <div class="p-3 bg-black/70 flex items-center justify-center overflow-auto max-h-[82vh]">
+                <img id="image-modal-img" src="" alt="Pratinjau HD Peta Desa"
+                    class="max-w-full max-h-[78vh] object-contain rounded-lg shadow-2xl" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav
+        class="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-parchment/96 backdrop-blur-md border-t border-outline-light md:hidden">
+        <div class="flex items-center justify-around px-2 pt-1.5 pb-2">
+            <button class="bottom-nav-item active flex flex-col items-center gap-0.5 px-2" data-section="home"
+                onclick="window.scrollTo({top:0,behavior:'smooth'}); setBottomNavActive(this);">
+                <div class="bnav-icon"><span class="material-symbols-outlined text-[21px]">home</span></div>
+                <span class="text-[9px] font-body font-semibold">Beranda</span>
+            </button>
+            <button class="bottom-nav-item flex flex-col items-center gap-0.5 px-2" data-section="umkm"
+                onclick="scrollToSection('umkm'); setBottomNavActive(this);">
+                <div class="bnav-icon"><span class="material-symbols-outlined text-[21px]">shopping_bag</span></div>
+                <span class="text-[9px] font-body font-semibold">Produk</span>
+            </button>
+            <button class="bottom-nav-item flex flex-col items-center gap-0.5 px-2" data-section="potensi"
+                onclick="scrollToSection('potensi'); setBottomNavActive(this);">
+                <div class="bnav-icon"><span class="material-symbols-outlined text-[21px]">explore</span></div>
+                <span class="text-[9px] font-body font-semibold">Potensi</span>
+            </button>
+            <button class="bottom-nav-item flex flex-col items-center gap-0.5 px-2" data-section="profil"
+                onclick="scrollToSection('profil'); setBottomNavActive(this);">
+                <div class="bnav-icon"><span class="material-symbols-outlined text-[21px]">location_city</span></div>
+                <span class="text-[9px] font-body font-semibold">Profil</span>
+            </button>
+            <button class="bottom-nav-item flex flex-col items-center gap-0.5 px-2" data-section="kontak"
+                onclick="scrollToSection('kontak'); setBottomNavActive(this);">
+                <div class="bnav-icon"><span class="material-symbols-outlined text-[21px]">chat</span></div>
+                <span class="text-[9px] font-body font-semibold">Humas</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU DRAWER ==================== -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="fixed top-0 right-0 w-72 h-full bg-parchment shadow-2xl flex flex-col p-6 translate-x-full transition-transform duration-300"
+            id="mobile-menu-content">
+            <div class="flex justify-between items-center border-b border-outline-light pb-4 mb-6">
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-bold text-lg text-primary">DESA MEKARLAKSANA</span>
+                    <span class="text-[9px] text-ink-light tracking-widest uppercase font-body">UMKM &amp; Potensi
+                        Desa</span>
+                </div>
+                <button id="close-mobile-menu-btn" class="text-ink-muted hover:text-primary transition-colors p-1">
+                    <span class="material-symbols-outlined text-[24px]">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-1">
+                <a class="text-ink font-body font-semibold py-3 border-b border-outline-light hover:text-primary transition-colors"
+                    href="#"
+                    onclick="closeMobileMenu(); window.scrollTo({top:0,behavior:'smooth'}); return false;">Beranda</a>
+                <a class="text-ink-muted font-body py-3 border-b border-outline-light hover:text-primary transition-colors"
+                    href="#umkm" onclick="closeMobileMenu(); scrollToSection('umkm'); return false;">Produk UMKM</a>
+                <a class="text-ink-muted font-body py-3 border-b border-outline-light hover:text-primary transition-colors"
+                    href="#potensi" onclick="closeMobileMenu(); scrollToSection('potensi'); return false;">Potensi
+                    Desa</a>
+                <a class="text-ink-muted font-body py-3 border-b border-outline-light hover:text-primary transition-colors"
+                    href="#profil" onclick="closeMobileMenu(); scrollToSection('profil'); return false;">Profil &amp;
+                    Peta Desa</a>
+                <a class="text-ink-muted font-body py-3 border-b border-outline-light hover:text-primary transition-colors"
+                    href="#kontak" onclick="closeMobileMenu(); scrollToSection('kontak'); return false;">Humas Desa</a>
+            </nav>
+            <div class="flex items-center bg-cream border border-outline-light px-3 py-2 rounded-full gap-2 mt-auto">
+                <span class="material-symbols-outlined text-ink-light text-[18px]">search</span>
+                <input id="mobile-search"
+                    class="bg-transparent border-none focus:ring-0 text-sm w-full text-ink placeholder-ink-light font-body"
+                    placeholder="Cari produk..." type="text" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const heroImg = document.getElementById('hero-img');
+        function parallaxHero() {
+            if (heroImg) {
+                const scrollY = window.scrollY;
+                heroImg.style.transform = `translateY(${scrollY * 0.35}px)`;
+            }
+        }
+        window.addEventListener('scroll', parallaxHero, { passive: true });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        }, { passive: true });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    timelineObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.08}s`;
+            timelineObserver.observe(item);
+        });
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuContent = document.getElementById('mobile-menu-content');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.offsetHeight;
+            mobileMenu.classList.add('opacity-100');
+            mobileMenuContent.classList.remove('translate-x-full');
+        }
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('opacity-100');
+            mobileMenuContent.classList.add('translate-x-full');
+            setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+        if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+        if (mobileMenu) mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMobileMenu(); });
+
+        // PROFIL TAB SWITCHER LOGIC
+        function switchProfilTab(tabName) {
+            const contentGeografi = document.getElementById('tab-content-geografi');
+            const contentSejarah = document.getElementById('tab-content-sejarah');
+            const btnGeografi = document.getElementById('tab-btn-geografi');
+            const btnSejarah = document.getElementById('tab-btn-sejarah');
+
+            if (tabName === 'geografi') {
+                contentGeografi.classList.remove('hidden');
+                contentSejarah.classList.add('hidden');
+                btnGeografi.classList.add('active');
+                btnGeografi.classList.remove('bg-transparent', 'text-ink-muted', 'border-transparent');
+                btnSejarah.classList.remove('active');
+                btnSejarah.classList.add('bg-transparent', 'text-ink-muted', 'border-transparent');
+            } else if (tabName === 'sejarah') {
+                contentSejarah.classList.remove('hidden');
+                contentGeografi.classList.add('hidden');
+                btnSejarah.classList.add('active');
+                btnSejarah.classList.remove('bg-transparent', 'text-ink-muted', 'border-transparent');
+                btnGeografi.classList.remove('active');
+                btnGeografi.classList.add('bg-transparent', 'text-ink-muted', 'border-transparent');
+
+                // Re-trigger timeline visibility animations
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.add('visible');
+                });
+            }
+        }
+
+        // VIDEO MODAL LOGIC
+        const videoModal = document.getElementById('video-modal');
+        const videoPlayer = document.getElementById('video-player');
+        const videoModalTitle = document.getElementById('video-modal-title');
+
+        function playVideoModal(src, title) {
+            videoModalTitle.textContent = title;
+            videoPlayer.src = src;
+            videoModal.classList.remove('hidden');
+            videoModal.offsetHeight;
+            videoModal.classList.add('opacity-100');
+            videoPlayer.play();
+        }
+
+        function closeVideoModal() {
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+            videoModal.classList.remove('opacity-100');
+            setTimeout(() => {
+                videoModal.classList.add('hidden');
+                videoPlayer.src = '';
+            }, 300);
+        }
+
+        // IMAGE LIGHTBOX MODAL LOGIC
+        const imageModal = document.getElementById('image-modal');
+        const imageModalImg = document.getElementById('image-modal-img');
+        const imageModalTitle = document.getElementById('image-modal-title');
+
+        function openImageModal(src, title) {
+            imageModalTitle.textContent = title;
+            imageModalImg.src = src;
+            imageModal.classList.remove('hidden');
+            imageModal.offsetHeight;
+            imageModal.classList.add('opacity-100');
+        }
+
+        function closeImageModal() {
+            imageModal.classList.remove('opacity-100');
+            setTimeout(() => {
+                imageModal.classList.add('hidden');
+                imageModalImg.src = '';
+            }, 300);
+        }
+
+        // HERO BACKGROUND FADE SLIDER LOGIC
+        const heroSlidesData = [
+            { title: "Gunung Pangradinan &middot; Sabana Ekowisata" },
+            { title: "Danau Desa &middot; Potensi Wisata Alam" },
+            { title: "Kebun Tembakau Bako &middot; Komoditas Unggulan" }
+        ];
+
+        let currentHeroIdx = 0;
+        let heroTimer = null;
+
+        function setHeroSlide(idx) {
+            currentHeroIdx = idx;
+            const slideImgs = document.querySelectorAll('.hero-slide');
+            const slideDots = document.querySelectorAll('.hero-dot');
+            const locationText = document.getElementById('hero-location-text');
+
+            slideImgs.forEach((img, i) => {
+                if (i === idx) {
+                    img.classList.remove('opacity-0');
+                    img.classList.add('opacity-100');
+                } else {
+                    img.classList.remove('opacity-100');
+                    img.classList.add('opacity-0');
+                }
+            });
+
+            slideDots.forEach((dot, i) => {
+                if (i === idx) {
+                    dot.className = 'hero-dot w-6 h-2 rounded-full bg-gold transition-all duration-300';
+                } else {
+                    dot.className = 'hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300';
+                }
+            });
+
+            if (locationText && heroSlidesData[idx]) {
+                locationText.innerHTML = heroSlidesData[idx].title;
+            }
+
+            // Reset timer on manual click
+            if (heroTimer) clearInterval(heroTimer);
+            heroTimer = setInterval(nextHeroSlide, 5500);
+        }
+
+        function nextHeroSlide() {
+            const nextIdx = (currentHeroIdx + 1) % heroSlidesData.length;
+            setHeroSlide(nextIdx);
+        }
+
+        heroTimer = setInterval(nextHeroSlide, 5500);
+
+        // COUNT-UP ANIMATION
+        function animateCountUp(el, target, duration) {
+            const startTime = performance.now();
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(target * eased);
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+        const countUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    animateCountUp(el, parseInt(el.dataset.target), 1400);
+                    countUpObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('.count-up').forEach(el => countUpObserver.observe(el));
+
+        // BOTTOM NAV ACTIVE STATE
+        function setBottomNavActive(btn) {
+            document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+        window.addEventListener('scroll', () => {
+            const sections = [
+                { id: 'kontak', btn: '[data-section="kontak"]' },
+                { id: 'profil', btn: '[data-section="profil"]' },
+                { id: 'potensi', btn: '[data-section="potensi"]' },
+                { id: 'umkm', btn: '[data-section="umkm"]' },
+            ];
+            let active = '[data-section="home"]';
+            sections.forEach(s => {
+                const el = document.getElementById(s.id);
+                if (el && window.scrollY >= el.offsetTop - 140) active = s.btn;
+            });
+            document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.querySelector('.mobile-bottom-nav ' + active);
+            if (activeBtn) activeBtn.classList.add('active');
+        }, { passive: true });
+
+        const desktopSearch = document.getElementById('desktop-search');
+        const mobileSearch = document.getElementById('mobile-search');
+        const productCards = document.querySelectorAll('#product-grid [data-category]');
+        const noResults = document.getElementById('no-results');
+        let currentCategory = 'all';
+
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-white', 'border-primary');
+                btn.classList.add('bg-cream', 'text-ink-muted', 'border-outline');
+            });
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('bg-cream', 'text-ink-muted', 'border-outline');
+                activeBtn.classList.add('bg-primary', 'text-white', 'border-primary');
+            }
+            applyFilters();
+        }
+
+        function handleSearch(e) {
+            const q = e.target.value;
+            if (e.target === desktopSearch && mobileSearch) mobileSearch.value = q;
+            else if (e.target === mobileSearch && desktopSearch) desktopSearch.value = q;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = (desktopSearch ? desktopSearch.value : '').toLowerCase().trim();
+            let visible = 0;
+            productCards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                const text = card.textContent.toLowerCase();
+                const matchCat = currentCategory === 'all' || cat === currentCategory;
+                const matchQ = !query || text.includes(query);
+                if (matchCat && matchQ) {
+                    card.classList.remove('hidden');
+                    visible++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            if (noResults) noResults.classList.toggle('hidden', visible > 0);
+        }
+
+        if (desktopSearch) desktopSearch.addEventListener('input', handleSearch);
+        if (mobileSearch) mobileSearch.addEventListener('input', handleSearch);
+
+        function orderProduct(productName, cpName, targetNumber) {
+            const msg = `Halo ${cpName}, saya berminat dengan produk "${productName}" yang ada di Website Desa Mekarlaksana. Mohon info lebih lanjut mengenai pemesanan. Terima kasih!`;
+            const url = `https://wa.me/${targetNumber}?text=${encodeURIComponent(msg)}`;
+            showToast(`Membuka WhatsApp CP ${cpName}...`, 'success');
+            setTimeout(() => window.open(url, '_blank'), 700);
+        }
+
+        function showToast(message, type = 'success') {
+            const old = document.querySelector('.ml-toast');
+            if (old) old.remove();
+            const toast = document.createElement('div');
+            toast.className = `ml-toast fixed bottom-24 right-5 z-[60] flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border font-body text-sm transform translate-y-8 opacity-0 transition-all duration-300`;
+            if (type === 'success') {
+                toast.classList.add('bg-primary', 'text-white', 'border-gold/30');
+                toast.innerHTML = `<span class="material-symbols-outlined text-gold text-[18px]">check_circle</span><span>${message}</span>`;
+            } else {
+                toast.classList.add('bg-red-700', 'text-white', 'border-red-400');
+                toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">error</span><span>${message}</span>`;
+            }
+            document.body.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-8', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('translate-y-8', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
